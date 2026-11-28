@@ -49,7 +49,9 @@ let
     model = "opus";
     effortLevel = "xhigh";
     hooks = {
-      PreToolUse = [{ matcher = "Bash"; hooks = [{ type = "command"; command = "$HOME/.config/claude/hooks/guard-worktree.sh"; }]; }];
+      # guard-worktree.sh は削除済み。claudeMergeScript は既存 settings.json に再帰マージするため、
+      # キーごと消すと旧エントリが残って存在しないスクリプトを呼び続ける。空配列で明示的に上書きする
+      PreToolUse = [ ];
       Notification = [{ hooks = [{ type = "command"; command = "$HOME/.config/claude/hooks/notify.sh"; }]; }];
       Stop = [{ hooks = [{ type = "command"; command = "$HOME/.config/claude/hooks/notify.sh 'タスク完了'"; }]; }];
     };
