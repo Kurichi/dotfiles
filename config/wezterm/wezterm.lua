@@ -62,14 +62,33 @@ wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_wid
   }
 end)
 
--- Claude Code の hook が送る BEL を toast 通知に変換する
--- (端末タイトルには hook 側で OSC 0 によりメッセージ本文がセットされている)
-wezterm.on("bell", function(window, pane)
-  local process_info = pane:get_foreground_process_info()
-  local process_name = process_info and process_info.name or ""
-  if process_name:lower():find("claude") then
-    window:toast_notification("Claude Code", pane:get_title(), nil, 4000)
+-- Claude Code は pane タイトルに状態記号 + セッションの話題 (例: "✳ WezTerm 通知の設定") をセットする。
+-- Lua のパターンはバイト単位で、[✳◐] のような文字クラスは日本語の一部まで削りうるため、前置一致で比較する
+local claude_title_prefixes = { "✳", "◐", "◓", "◑", "◒" }
+
+local function claude_session_title(pane)
+  local title = pane:get_title() or ""
+  for _, prefix in ipairs(claude_title_prefixes) do
+    if title:sub(1, #prefix) == prefix then
+      title = title:sub(#prefix + 1)
+      break
+    end
   end
+  title = title:gsub("^%s+", ""):gsub("%s+$", "")
+  if title == "" then
+    return "Claude Code"
+  end
+  return title
+end
+
+-- Claude Code の hook (config/claude/hooks/notify.sh) が OSC 1337 SetUserVar で送るメッセージを toast 通知にする
+wezterm.on("user-var-changed", function(window, pane, name, value)
+  if name ~= "CLAUDE_CODE_NOTIFY" then
+    return
+  end
+  -- hook 側で前置した "<nonce>\t" を取り除く
+  local message = value:match("^[^\t]*\t(.*)$") or value
+  window:toast_notification(claude_session_title(pane), message, nil, 4000)
 end)
 
 -- position & size
