@@ -15,6 +15,8 @@
   homebrew = {
     casks = [
       "alt-tab"
+      "bitwarden"
+      "cloudflare-warp"
       "notion-calendar"
       "rancher"
       "slack"
