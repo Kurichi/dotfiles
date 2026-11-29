@@ -46,7 +46,7 @@
 - worktree の削除（`ExitWorktree` の `remove`、`git worktree remove`、`git wt -d <branch>` 等）はユーザーの指示がある場合のみ行うこと。
 - **作業用 worktree に入った後は `cd` で離れないこと。**
 - `/codex:review`（通常の変更）と `/codex:adversarial-review`（セキュリティ・アーキテクチャ変更等）は `disable-model-invocation: true` が設定されており、Claude 自身が自律的に呼び出すことはできない（ユーザーが手動で入力する前提のコマンド）。実装完了後に自動でレビューを走らせたい場合は `/codex:setup --enable-review-gate` で `stopReviewGate`（Stop hook）を有効化しておくこと。これはハーネスレベルで動くため、Claude の判断を介さずターン終了時に自動で diff レビューが走る。
-- `stopReviewGate` が有効な場合、レビューが通過したら、ユーザーに確認せず自動的にコミット・プッシュ・PR 作成まで行ってよい。無効な場合は、コミット前にユーザーへ `/codex:review` の実行を促すこと。ただし `git commit` と初回 `git push` は上記の SSH 署名/認証ルールに従い、最初からサンドボックス外実行として扱うこと。
+- `stopReviewGate` が有効な場合、レビューが通過したら、ユーザーに確認せず自動的にコミット・プッシュ・PR 作成まで行ってよい。ただし `git commit` と初回 `git push` は上記の SSH 署名/認証ルールに従い、最初からサンドボックス外実行として扱うこと。
 
 ## プランモード
 
