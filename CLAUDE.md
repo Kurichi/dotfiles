@@ -93,11 +93,10 @@ config/
 
 ## タスク実行時のワークフロー
 
-あなたは既に作業用の git worktree 内で起動されていることを前提とする。worktree の作成・削除はユーザーが行う。
-
 - main ブランチのワークツリーに直接変更を加えないこと
-- worktree の作成（`git wt <branch>`）、削除（`git wt -d <branch>`）は自分で行わないこと
-- **起動時のカレントディレクトリから `cd` で離れないこと**（PreToolUse hook で main worktree への移動はブロックされる）
+- main ブランチ上で起動されていてファイル変更が必要な場合は、最初の変更の前に `EnterWorktree` ツールで作業用 worktree（`.claude/worktrees/` 配下）を作成し、`git branch -m` でブランチ名を下記の命名規則に合わせてから作業すること（`.git/config` を更新するため `git branch -m` は最初からサンドボックス外で実行する）
+- worktree の削除はユーザーの指示がある場合のみ行うこと
+- **作業用 worktree に入った後は `cd` で離れないこと**
 
 ### ブランチ命名規則
 

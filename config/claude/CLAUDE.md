@@ -42,8 +42,9 @@
 - `./.github/PULL_REQUEST_TEMPLATE.md` が存在する場合，それを元にPRを作成してください．
 
 ### 作業ワークフロー
-- あなたは既に作業用 worktree 内で起動されていることを前提とする。worktree の作成・削除（`git wt <branch>`、`git wt -d <branch>` 等）は自分で行わないこと。
-- main ブランチのワークツリーに直接変更を加えないこと。**起動時のカレントディレクトリから `cd` で離れないこと。**（PreToolUse hook で linked worktree 上での cd/pushd/popd はブロックされる）
+- main ブランチのワークツリーに直接変更を加えないこと。main（デフォルト）ブランチ上で起動されていてファイル変更が必要な場合は、最初の変更の前に `EnterWorktree` ツールで作業用 worktree を作成してそこで作業すること（作成されるブランチ名は `worktree-<name>` になるため、`git branch -m` でプロジェクトの命名規則に合わせる。`.git/config` を更新するため最初からサンドボックス外で実行する）。既に linked worktree 内で起動されている場合はそのまま作業する。
+- worktree の削除（`ExitWorktree` の `remove`、`git worktree remove`、`git wt -d <branch>` 等）はユーザーの指示がある場合のみ行うこと。
+- **作業用 worktree に入った後は `cd` で離れないこと。**
 - `/codex:review`（通常の変更）と `/codex:adversarial-review`（セキュリティ・アーキテクチャ変更等）は `disable-model-invocation: true` が設定されており、Claude 自身が自律的に呼び出すことはできない（ユーザーが手動で入力する前提のコマンド）。実装完了後に自動でレビューを走らせたい場合は `/codex:setup --enable-review-gate` で `stopReviewGate`（Stop hook）を有効化しておくこと。これはハーネスレベルで動くため、Claude の判断を介さずターン終了時に自動で diff レビューが走る。
 - `stopReviewGate` が有効な場合、レビューが通過したら、ユーザーに確認せず自動的にコミット・プッシュ・PR 作成まで行ってよい。無効な場合は、コミット前にユーザーへ `/codex:review` の実行を促すこと。ただし `git commit` と初回 `git push` は上記の SSH 署名/認証ルールに従い、最初からサンドボックス外実行として扱うこと。
 
