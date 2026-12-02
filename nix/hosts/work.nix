@@ -17,6 +17,7 @@
       "alt-tab"
       "bitwarden"
       "cloudflare-warp"
+      "devin-desktop"
       "notion-calendar"
       "rancher"
       "slack"
