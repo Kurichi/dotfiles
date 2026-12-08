@@ -55,7 +55,7 @@ nix/
 │           └── llm-agents.nix # Claude Code/Gemini CLI設定
 └── overlays/
     ├── default.nix           # overlay集約（ワークアラウンド + カスタムパッケージ登録）
-    └── pkgs/                 # nixpkgs 未収録パッケージ（k1low-mo）
+    └── pkgs/                 # nixpkgs 未収録パッケージ（k1low-mo, cloudflare-cf）
 ```
 
 ### アプリケーション設定の構造

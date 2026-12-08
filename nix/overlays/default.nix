@@ -1,6 +1,7 @@
 final: prev: {
   # nixpkgs 未収録のパッケージ
   k1low-mo = final.callPackage ./pkgs/k1low-mo.nix { };
+  cloudflare-cf = final.callPackage ./pkgs/cloudflare-cf { };
 
   # WORKAROUND: jdx/mise#16410 (2026.12.2 で修正)
   # デフォルトの native-tls は macOS では Security.framework を使い TLS 1.3 に繋がらない。

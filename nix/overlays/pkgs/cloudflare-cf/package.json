@@ -1,0 +1,7 @@
+{
+  "name": "cloudflare-cf",
+  "private": true,
+  "dependencies": {
+    "cf": "1.0.0-rc.7"
+  }
+}

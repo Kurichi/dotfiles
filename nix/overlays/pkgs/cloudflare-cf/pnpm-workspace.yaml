@@ -1,0 +1,10 @@
+# cf（Cloudflare CLI）を Nix でビルドするためだけの pnpm プロジェクト。
+
+# 組織ポリシー: 推移的依存も含め、公開から 3 日（4320 分）以上経った版だけを解決する
+minimumReleaseAge: 4320
+
+# workerd の postinstall は実行しない（Nix 側でも fetch / install とも --ignore-scripts）。
+# 中身はバイナリの hard link 最適化とフォールバック取得だけで、実行時は
+# @cloudflare/workerd-darwin-arm64 を直接解決するため不要
+allowBuilds:
+  workerd: false
