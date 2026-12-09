@@ -227,7 +227,7 @@ prompt の冒頭を以下に変更：
 ```
 If codex command is not found:
 1. Inform user: "codex CLI がインストールされていません"
-2. Suggest: PATH 確認と pnpm add -g @openai/codex を案内
+2. Suggest: ChatGPT.app（cask）のインストールと、PATH に /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin が入っているかの確認を案内
 3. Action: 停止（自動スキップしない）
 ```
 
