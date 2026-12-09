@@ -12,7 +12,7 @@
   # Determinate Nix の /etc/nix/nix.conf は `!include nix.custom.conf` で
   # 追加設定を読み込む。input が推奨するバイナリキャッシュを trusted に登録する。
   # - ryoppippi.cachix.org: claude-code-overlay
-  # - cache.numtide.com: llm-agents（codex 等。鍵は llm-agents の flake.nix の nixConfig と同じ）
+  # - cache.numtide.com: llm-agents（鍵は llm-agents の flake.nix の nixConfig と同じ）
   environment.etc."nix/nix.custom.conf".text = ''
     extra-substituters = https://ryoppippi.cachix.org https://cache.numtide.com
     extra-trusted-substituters = https://ryoppippi.cachix.org https://cache.numtide.com

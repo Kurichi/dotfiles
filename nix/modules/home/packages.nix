@@ -39,7 +39,7 @@
     llmPkgs.gemini-cli
     llmPkgs.copilot-cli
     llmPkgs.antigravity-cli # agy
-    llmPkgs.codex
+    # codex は ChatGPT.app 同梱版を使う（PATH 追加は programs/fish.nix）
     moreutils
 
     # Linters

@@ -29,6 +29,8 @@
       mise activate fish | source
       # VSCode
       fish_add_path --append "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+      # Codex CLI（ChatGPT.app 同梱。アプリの自動更新に追従する）
+      fish_add_path --append /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin
       # pnpm
       fish_add_path --append $PNPM_HOME
 
