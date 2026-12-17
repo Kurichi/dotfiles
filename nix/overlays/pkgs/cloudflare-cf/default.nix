@@ -21,7 +21,7 @@
 #   3. pnpmDeps.hash を "" にしてビルドし、エラーに出た hash に置き換える
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "cloudflare-cf";
-  version = "1.0.0-rc.7";
+  version = "1.1.0";
 
   # default.nix の編集で依存の再取得が走らないよう、pnpm の入力だけを src にする
   src = lib.fileset.toSource {
@@ -37,7 +37,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-nHSvDH/zqg/MJ5tID7rdDPeJsU3b0dKAkrXRoi3Pshk=";
+    hash = "sha256-dsJJ4bqd7axpmT4+pVGHM/kf7/LWmk1StfZ/4/+KlC4=";
   };
 
   nativeBuildInputs = [
