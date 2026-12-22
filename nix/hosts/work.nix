@@ -15,9 +15,9 @@
   homebrew = {
     casks = [
       "alt-tab"
-      "bitwarden"
       "cloudflare-warp"
       "devin-desktop"
+      "keeper-password-manager"
       "notion-calendar"
       "rancher"
       "slack"
@@ -25,5 +25,7 @@
     masApps = {};
   };
 
-  packages = p: with p; [];
+  packages = p: with p; [
+    keeper-commander # keeper: Keeper の CLI。nix/overlays/pkgs で定義
+  ];
 }
