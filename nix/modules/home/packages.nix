@@ -14,7 +14,6 @@
     just
     tree
     tmux
-    bitwarden-cli # bw
     gws # Google Workspace CLI
     k1low-mo # mo: Markdown ビューア。nix/overlays/pkgs で定義
     cloudflare-cf # cf: Cloudflare CLI。nix/overlays/pkgs で定義
